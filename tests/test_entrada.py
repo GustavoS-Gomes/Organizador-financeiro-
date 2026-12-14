@@ -1,11 +1,3 @@
-
-import unittest
-from datetime import date, datetime
-
-from organizador.entrada import Entrada, total_entradas_mes
-
-entrada = Entrada("Salário", 120000, date(2026, 12, 5))
-
 import unittest
 from datetime import date, datetime
 

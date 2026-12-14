@@ -49,12 +49,23 @@ def total_entradas_mes(
     ano: int,
     mes: int,
 ) -> int:
+    _, total = apurar_entradas_mes(entradas, ano, mes)
+    return total
+
+
+def apurar_entradas_mes(
+    entradas: list[Entrada],
+    ano: int,
+    mes: int,
+) -> tuple[list[Entrada], int]:
     _validar_periodo(ano, mes)
 
+    entradas_do_mes = []
     total = 0
 
     for entrada in entradas:
         if entrada.pertence_ao_mes(ano, mes):
+            entradas_do_mes.append(entrada)
             total += entrada.valor_centavos
 
-    return total
+    return entradas_do_mes, total
