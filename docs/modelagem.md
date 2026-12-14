@@ -199,6 +199,32 @@ Ordem em que o sistema conduz o fechamento do mês M:
 
 Consequência: o dinheiro de um mês é gasto a partir do que foi dividido nos fechamentos anteriores. Por isso o primeiro mês precisa de saldo inicial (RF27).
 
+Na KAN-26, as transferências confirmadas usam o saldo remanescente após
+gastos e coberturas, antes da divisão da sobra do próprio mês. A divisão
+entra no saldo final do envelope e pode financiar movimentos a partir do
+mês seguinte (RN14). As transferências também respeitam a RN08: um valor
+recebido de outro envelope nessa etapa fica fora do saldo disponível para
+novas transferências do mesmo fechamento.
+
+A política `MOVER` configura o destino da sobra remanescente. A proposta
+automática de movimentação conforme essa política, seguida de confirmação
+do usuário, é a pendência do RF18 no fluxo de fechamento (KAN-7). A KAN-26
+aplica as transferências que já vierem explicitamente confirmadas.
+
+### Conciliação do fechamento na V1
+
+O **total esperado** é a soma dos saldos finais dos envelopes após os gastos,
+as coberturas, as transferências confirmadas e a eventual divisão da sobra
+positiva. Os compromissos já reduzem a sobra pela RN05. Valores reservados
+fora dos envelopes para pagar compromissos ficam fora da conciliação, assim
+como o dinheiro guardado para outros fins fora dos envelopes.
+
+O **total real** informado deve representar o dinheiro que corresponde a
+esses mesmos envelopes. A diferença é calculada em centavos como
+`total_real - total_esperado`. Uma diferença positiva indica mais dinheiro
+guardado do que o esperado. Uma diferença negativa indica falta. O
+fechamento mantém os dois valores e a diferença fica disponível na consulta.
+
 ## 8. Diagrama de classes — colaboração e contribuições (V2)
 
 ```mermaid
@@ -338,7 +364,6 @@ flowchart TD
 
 ## 11. Limites e pontos para detalhar na próxima etapa
 
-- **Conciliação da V1:** definir exatamente o que compõe o "total esperado" e o "total real" (só os envelopes ou também dinheiro reservado para compromissos).
 - **Detalhe de um mês fechado:** decidir se o fechamento guarda a lista de compromissos e entradas ou se ela é reconstruída (a decisão 3 da seção 1 torna a reconstrução possível).
 - **Ledger da V2:** especificar cálculo do saldo agregado por `Conta` sem confundir dinheiro disponível com envelope/reserva e sem subtrair gasto variável duas vezes.
 - **Migração V1 → V2:** a conta local já usada por um casal não deve ser transformada automaticamente em carteira individual de uma das pessoas.
